@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -l \"Project ER.mwb\")",
+      "Bash(mkdir -p \"/c/npm-tmp/claude/mwb_extract\")",
+      "Bash(unzip -o \"Project ER.mwb\" -d \"/c/npm-tmp/claude/mwb_extract\" document.mwb.xml)",
+      "Read(//c/npm-tmp/claude/mwb_extract/**)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080 --max-time 3)",
+      "Bash(xargs grep -l \"@Entity\")",
+      "Bash(./gradlew.bat compileJava --console=plain)",
+      "Bash(curl *)",
+      "Bash(./gradlew.bat processResources --console=plain)",
+      "Bash(./gradlew.bat dependencies *)",
+      "Bash(./gradlew.bat bootRun --console=plain)",
+      "Bash(echo \"started with PID $!\")"
+    ]
+  }
+}
